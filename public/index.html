@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quiz Racer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating sticker canvas -->
+  <canvas id="lobbyCanvas"></canvas>
+
+  <!-- Corner images -->
+  <img src="images/aws.png" class="corner-image" id="img-bottom-left" />
+  <img src="images/docker.png" class="corner-image" id="img-top-right" />
+
+  <!-- Register panel -->
+  <div id="register" class="container">
+    <h1>ClouDCubeX : The AWS Kubernetes Exstream</h1>
+    <h2>Join the Quiz</h2>
+    <input type="text" id="username" placeholder="Enter your username" />
+
+    <div id="stickerChoices">
+      <img src="images/stickers/football.png" class="sticker-img" data-sticker="football.png" />
+      <img src="images/stickers/batman.png" class="sticker-img" data-sticker="batman.png" />
+      <img src="images/stickers/elliot.png" class="sticker-img" data-sticker="elliot.png" />
+      <img src="images/stickers/cristiano.png" class="sticker-img" data-sticker="cristiano.png" />
+      <img src="images/stickers/superman.png" class="sticker-img" data-sticker="superman.png" />
+    </div>
+
+    <button id="joinBtn">Join Quiz</button>
+  </div>
+
+  <!-- Quiz panel -->
+  <div id="quiz" class="container" style="display: none;">
+    <div id="questionPanel">
+      <div id="timer">Time: 20s</div>
+      <div id="question"></div>
+      <div id="options"></div>
+    </div>
+  </div>
+
+  <!-- Race popup -->
+  <div id="racePopup" class="popup">
+    <h2>Race Results</h2>
+    <canvas id="raceChart" width="600" height="400"></canvas>
+    <div id="raceSummary"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

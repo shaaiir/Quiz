@@ -1,0 +1,211 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(
+    25deg, 
+    #c99700 0%, 
+    #eaad50 48%,  
+    #0472e1 52%, 
+    #003366 100%
+  );
+  overflow: hidden;
+  position: relative;
+}
+
+#lobbyCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  z-index: 1;
+}
+
+h1, h2 {
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+input {
+  width: 80%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  background: #fff;
+  color: #000;
+}
+
+#stickerChoices {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.sticker-img {
+  width: 150px;
+  height: 100px;
+  object-fit: contain;
+  background: transparent;
+  cursor: pointer;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  transition: transform 0.3s, border 0.3s;
+}
+
+.sticker-img:hover {
+  transform: scale(1.1);
+  border: 3px solid #00c6ff;
+}
+
+.sticker-img.selected {
+  border: 3px solid #00c6ff;
+}
+
+button {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  border: none;
+  color: #fff;
+  padding: 12px 25px;
+  margin: 8px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #0072ff, #00c6ff);
+  transform: scale(1.05);
+}
+
+#timer {
+  font-size: 28px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+#question {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+#options button {
+  margin: 5px;
+}
+
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 173, 0.925);
+  backdrop-filter: blur(4px);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+canvas#raceChart {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 10px;
+  width: 90vw;
+  max-width: 1500px;
+  height: 600px;
+}
+
+#raceSummary {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  text-align: left;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+  font-size: 27px;
+  overflow-y: auto;
+  max-height: 300px;
+}
+
+#raceSummary p {
+  margin: 8px 0;
+  padding: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+}
+
+#raceSummary p:last-child {
+  border-bottom: none;
+}
+
+.corner-image {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#img-bottom-left {
+  bottom: 0;
+  left: 0;
+  width: 150px;
+  height: auto;
+}
+
+#img-top-right {
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: auto;
+}
+
+.selected-option {
+  background: #fff !important;
+  color: #000 !important;
+  border: 2px solid #00c6ff !important;
+  transform: scale(1.05);
+}
+
+.disabled-option {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sticker-img-mini {
+  width: 40px;
+  height: 30px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* New: Style for the username+score text on chart */
+.chart-label {
+  font-size: 20px;
+  fill: #000;
+}
